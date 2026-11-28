@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add a New Book</title>
+  </head>
+  <body>
+    <h1>Add a New Book</h1>
+    <form action="/add_book" method="post">
+      <div class="">
+        Title: <input
+          type="text"
+          name="title"
+          id="title"
+          placeholder="title"
+          required
+          autofocus
+        />
+      </div>
+      <div class="">
+        Author: <select name="author_id" id="author" required>
+          <option value="">-- Select an author --</option>
+          <% for (const author of locals?.authors) { %>
+            <option value="<%=author?.id%>"><%=author?.name%></option>
+          <% } %>
+        </select>
+      </div>
+      <div class="">
+        Genre: <select name="genre_id" id="genre" required>
+          <option value="">--Select a genre--</option>
+          <% for (const genre of locals?.genres) { %>
+            <option value="<%=genre?.id%>"><%=genre?.name%></option>
+          <% } %>
+        </select>
+      </div>
+      <div class="">
+        Description: <textarea
+          type="text"
+          name="description"
+          id="description"
+          placeholder="description"
+        ></textarea>
+      </div>
+      <div class="">
+        Date Published: <input type="date" name="published" id="published" />
+      </div>
+      <div class="">
+        Photo: <input
+          type="text"
+          name="photo"
+          id="photo"
+          placeholder="photo"
+        />
+      </div>
+      <div class="">
+        ISBN: <input
+          type="text"
+          name="ISBN"
+          id="isbn"
+          placeholder="ISBN"
+        />
+      </div>
+      <button type="submit">Add</button>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Test</title>
+  </head>
+  <body>
+    <div class="select">
+      <h1>Test select</h1>
+      <label for="fruit">Choose a fruit:</label>
+      <select id="fruit" name="fruit">
+        <option value="">-- Select --</option>
+        <option value="apple">Apple</option>
+        <option value="banana">Banana</option>
+        <option value="cherry">Cherry</option>
+      </select>
+    </div>
+
+    <div class="">
+      <h1>Option group</h1>
+      <select name="food">
+        <optgroup label="Fruits">
+          <option value="apple">Apple</option>
+        </optgroup>
+        <optgroup label="Vegetables">
+          <option value="carrot">Carrot</option>
+        </optgroup>
+      </select>
+    </div>
+
+    <div class="">
+      <h1>Datalist</h1>
+      <label for="browser">Choose your browser from the list:</label>
+      <input list="browsers" name="browser" placeholder="Type or pick" />
+      <datalist id="browsers">
+        <option value="Chrome"></option>
+        <option value="Firefox"></option>
+        <option value="Safari"></option>
+      </datalist>
+    </div>
+  </body>
+</html>

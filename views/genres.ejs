@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Genres</title>
+  </head>
+  <body>
+    <h1>Genres</h1>
+    <h2>Add Genre</h2>
+    <form action="/add_genre" method="post">
+      <div class="genre_name">
+        <input
+          type="text"
+          name="genre"
+          id="genre"
+          placeholder="genre"
+          required
+          autofocus
+        />
+      </div>
+      <div class="genre_description">
+        <textarea name="description" id="description" placeholder="description"></textarea>
+      </div>
+      <div class="genre_submit">
+        <button type="submit">Add Genre</button>
+      </div>
+    </form>
+    <h2>Genres List</h2>
+    <% if (locals?.genres?.length > 0) { %>
+      <% for (const genre of locals?.genres) { %>
+        <p>id:<%=genre?.id%>, name: <%= genre?.name %>, description: <%= genre?.description ? genre?.description : 'No description available' %></p>
+      <% } %>
+    <% } else { %> 
+      <p>No genres found</p>
+    <% } %> 
+  </body>
+</html>

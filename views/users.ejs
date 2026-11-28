@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Users</title>
+  </head>
+  <body>
+    <h1>Users</h1>
+    <h2>Add User</h2>
+    <form action="/add_user" method="post">
+      <div class="user_name">
+        <input
+          type="text"
+          name="user"
+          id="user"
+          placeholder="user"
+          required
+          autofocus
+        />
+      </div>
+      <div class="user_email">
+        <input
+          type="text"
+          name="email"
+          id="email"
+          placeholder="email"
+        />
+      </div>
+      <div class="user_password">
+        <input
+          type="text"
+          name="password"
+          id="password"
+          placeholder="password"
+        />
+      </div>
+      <div class="user_submit">
+        <button type="submit">Add User</button>
+      </div>
+    </form>
+    <h2>Users List</h2>
+    <% if (locals?.users?.length > 0) { %>
+      <% for (const user of locals?.users) { %>
+        <p>id:<%=user?.id%>, name: <%= user?.name %>, email: <%= user?.email %></p>
+      <% } %>
+    <% } else { %> 
+      <p>No users found</p>
+    <% } %> 
+  </body>
+</html>

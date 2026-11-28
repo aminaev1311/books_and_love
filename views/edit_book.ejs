@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit a Book</title>
+  </head>
+  <body>
+    <form action="/edit_book" method="post">
+      <h1>Edit a Book</h1>
+
+      <div class="">
+        <input
+          type="text"
+          name="title"
+          id="title"
+          placeholder="title"
+          required
+          autofocus
+          value="<%= book.title %>"
+        />
+      </div>
+      <div class="">
+        <select name="author_id" id="author" required>
+          <option value="<%= book.author_id %>" selected><%= book.author %></option>
+          <% for (const author of locals.authors.filter(a => a.id != book.author_id)) { %>
+            <option value="<%= author.id %>"><%= author.name %></option>
+          <% } %>
+        </select>
+      </div>
+      <div class="">
+        <select name="genre_id" id="genre" required>
+          <option value="<%= book.genre_id %>" selected><%= book.genre %></option>
+          <% for (const genre of locals.genres.filter(g => g.id != book.genre_id)) { %>
+            <option value="<%= genre.id %>"><%= genre.name %></option>
+          <% } %>
+        </select>
+      </div>
+      <div class="">
+        <input
+          type="text"
+          name="description"
+          id="description"
+          placeholder="description"
+          value="<%= book.description %>"
+        />
+      </div>
+      <div class="">
+        <input
+          type="date"
+          name="published"
+          id="published"
+          value="<%= book?.published?.toLocaleDateString("en-CA") %>"
+        />
+      </div>
+      <div class="">
+        <input
+          type="text"
+          name="photo"
+          id="photo"
+          placeholder="photo"
+          value="<%= book.photo %>"
+        />
+      </div>
+      <div class="">
+        <input
+          type="text"
+          name="isbn"
+          id="isbn"
+          placeholder="isbn"
+          value="<%= book.isbn %>"
+        />
+      </div>
+      <div class="">
+        <button type="submit" name="id" value="<%= book.id %>">
+          Save Changes
+        </button>
+      </div>
+    </form>
+  </body>
+  <!-- <script>
+    document.getElementById("date_read").value = new Date().toLocaleDateString(
+      "en-CA",
+    );
+  </script> -->
+</html>

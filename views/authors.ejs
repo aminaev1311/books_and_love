@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Authors</title>
+  </head>
+  <body>
+    <h1>Authors</h1>
+    <h2>Add Author</h2>
+    <form action="/add_author" method="post">
+      <div class="author_name">
+        <label for="author">name:</label>
+        <input
+          type="text"
+          name="author"
+          id="author"
+          placeholder="William Shakespeare"
+          required
+          autofocus
+        />
+      </div>
+      <div class="author_olid">
+        <label for="olid">olid:</label>
+        <input type="text" name="olid" id="olid" placeholder="OL23919A">
+      </div>
+      <div class="author_submit">
+        <button type="submit">Add Author</button>
+      </div>
+    </form>
+    <h2>Authors List</h2>
+    <% if (locals?.authors?.length > 0) { %>
+      <% for (const author of locals?.authors) { %>
+        <p>id:<%=author?.id%>, name: <%= author?.name %>, info:<%= author?.author_info %></p>
+      <% } %>
+    <% } else { %> 
+      <p>No authors found</p>
+    <% } %> 
+  </body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add date read, rating and feedback</title>
+  </head>
+  <body>
+    <h1>Add date read, rating and feedback</h1>
+    <p>Book: <%= book.title %></p>
+    <p>Author: <%= book.author %></p>
+    <form action="/add_rating_feedback" method="post">
+      <input type="hidden" name="book_id" value="<%= book.id %>" />
+      <div class="">
+        <label for="date_read">Date read:</label>
+        <input type="date" name="date_read" id="date_read" />
+      </div>
+      <div class="">
+        <textarea
+          name="feedback"
+          id="feedback"
+          cols="30"
+          rows="10"
+          placeholder="feedback"
+        ></textarea>
+      </div>
+      <div class="">
+        <label for="rating">Rating</label>
+        <input
+          type="range"
+          name="rating"
+          id="rating"
+          min="0"
+          max="5"
+          required
+        />
+      </div>
+
+      <button type="submit" name="id" value="<%= book.id %>">Submit</button>
+    </form>
+  </body>
+</html>
