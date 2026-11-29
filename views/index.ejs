@@ -19,24 +19,29 @@
 
     <p>Hello, <%= locals?.user?.name %></p>
 
-    <form action="/search" method="post">
-      <div class="search">
-        Search a book by title <input type="search" name="query" id="search">
-        <button type="submit">Search</button>
-        <button type="submit" name="reset" value="reset">Reset</button>
+    <form class="row g-3 align-items-center mb-3" action="/search" method="post">
+      <div class="col-auto">
+        <label for="search" class="col-form-label">Search a book by title </label>
+      </div>
+      <div class="col-auto">
+        <div class="input-group mb-3">
+            <input type="search" name="query" id="search" class="form-control">
+            <button type="submit" class="btn btn-primary">Search</button>
+            <button type="submit" name="reset" value="reset" class="btn btn-secondary">Reset</button>
+          </div>
       </div>
     </form>
 
-    <form action="/sort_by_rating" method="post">
+    <form action="/sort_by_rating" method="post" class="mb-3">
       <p>sort by rating</p>
-      <button type="submit" name="sort_by_rating" value="descending">Descending</button>
-      <button type="submit" name="sort_by_rating" value="ascending">Ascending</button>
+      <button type="submit" name="sort_by_rating" value="descending" class="btn btn-primary">Descending</button>
+      <button type="submit" name="sort_by_rating" value="ascending" class="btn btn-secondary">Ascending</button>
     </form>
 
-    <form action="/sort_by_date" method="post">
+    <form action="/sort_by_date" method="post" class="mb-3">
       <p>sort by recently read</p>
-      <button type="submit" name="sort_by_date" value="new_to_old">New to old</button>
-      <button type="submit" name="sort_by_date" value="old_to_new">Old to new</button>
+      <button type="submit" name="sort_by_date" value="new_to_old" class="btn btn-primary">New to old</button>
+      <button type="submit" name="sort_by_date" value="old_to_new" class="btn btn-secondary">Old to new</button>
     </form>
 
     <div class="cards">
