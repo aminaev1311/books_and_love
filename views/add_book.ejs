@@ -1,25 +1,30 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Add a New Book</title>
   </head>
-  <body>
+  <body> -->
+    <%- include("./partials/header.ejs") %>
+
     <h1>Add a New Book</h1>
     <form action="/add_book" method="post">
       <div class="">
-        Title: <input
+        <label for="title" class="form-label">Title</label>
+        <input
           type="text"
           name="title"
           id="title"
           placeholder="title"
           required
           autofocus
+          class="form-control"
         />
       </div>
-      <div class="">
-        Author: <select name="author_id" id="author" required>
+      <div class=""> 
+        <label for="author" class="form-label">Author</label>
+        <select name="author_id" id="author" class="form-select" required>
           <option value="">-- Select an author --</option>
           <% for (const author of locals?.authors) { %>
             <option value="<%=author?.id%>"><%=author?.name%></option>
@@ -27,7 +32,8 @@
         </select>
       </div>
       <div class="">
-        Genre: <select name="genre_id" id="genre" required>
+        <label for="genre" class="form-label">Genre</label>
+        <select name="genre_id" id="genre" class="form-select" required>
           <option value="">--Select a genre--</option>
           <% for (const genre of locals?.genres) { %>
             <option value="<%=genre?.id%>"><%=genre?.name%></option>
@@ -35,33 +41,42 @@
         </select>
       </div>
       <div class="">
-        Description: <textarea
+        <label for="description" class="form-label">Description</label>
+        <textarea
           type="text"
           name="description"
           id="description"
           placeholder="description"
+          class="form-control"
         ></textarea>
       </div>
       <div class="">
-        Date Published: <input type="date" name="published" id="published" />
+        <label for="published" class="form-label">Published</label>
+        <input type="date" name="published" id="published" class="form-control" style="width: 200px"/>
       </div>
       <div class="">
-        Photo: <input
+        <label for="photo" class="form-lable">Author ID</label>
+        <input
           type="text"
           name="photo"
           id="photo"
-          placeholder="photo"
+          placeholder="author id"
+          class="form-control"
         />
       </div>
       <div class="">
-        ISBN: <input
+        <label for="isbn">ISBN</label>
+        <input
           type="text"
           name="ISBN"
           id="isbn"
           placeholder="ISBN"
+          class="form-control"
         />
       </div>
-      <button type="submit">Add</button>
+      <button type="submit" class="btn btn-primary">Add</button>
     </form>
-  </body>
-</html>
+    <%- include("./partials/footer.ejs") %>
+
+  <!-- </body>
+</html> -->

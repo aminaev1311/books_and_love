@@ -1,11 +1,13 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Genres</title>
   </head>
-  <body>
+  <body> -->
+    <%- include("./partials/header.ejs") %>
+
     <h1>Genres</h1>
     <h2>Add Genre</h2>
     <form action="/add_genre" method="post">
@@ -34,5 +36,7 @@
     <% } else { %> 
       <p>No genres found</p>
     <% } %> 
-  </body>
-</html>
+    <%- include("./partials/footer.ejs") %>
+
+  <!-- </body>
+</html> -->

@@ -1,4 +1,10 @@
 body {
-  background-color: lightblue;
+  /* background-color: lightblue; */
   padding: 8px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }

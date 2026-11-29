@@ -1,15 +1,17 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Edit a Book</title>
   </head>
-  <body>
+  <body> -->
+<%- include("./partials/header.ejs") %>
     <form action="/edit_book" method="post">
       <h1>Edit a Book</h1>
 
       <div class="">
+        <label for="title" class="form-label">Book title</label>
         <input
           type="text"
           name="title"
@@ -18,10 +20,12 @@
           required
           autofocus
           value="<%= book.title %>"
+          class="form-control"
         />
       </div>
       <div class="">
-        <select name="author_id" id="author" required>
+        <label for="author" class="form-label">Author</label>
+        <select name="author_id" id="author" class="form-select" required>
           <option value="<%= book.author_id %>" selected><%= book.author %></option>
           <% for (const author of locals.authors.filter(a => a.id != book.author_id)) { %>
             <option value="<%= author.id %>"><%= author.name %></option>
@@ -29,7 +33,8 @@
         </select>
       </div>
       <div class="">
-        <select name="genre_id" id="genre" required>
+        <label for="genre" class="form-label">Genre</label>
+        <select name="genre_id" id="genre" class="form-select" required>
           <option value="<%= book.genre_id %>" selected><%= book.genre %></option>
           <% for (const genre of locals.genres.filter(g => g.id != book.genre_id)) { %>
             <option value="<%= genre.id %>"><%= genre.name %></option>
@@ -37,50 +42,55 @@
         </select>
       </div>
       <div class="">
+        <label for="description" class="form-label">Description</label>
         <input
           type="text"
           name="description"
           id="description"
           placeholder="description"
           value="<%= book.description %>"
+          class="form-control"
         />
       </div>
       <div class="">
+        <label for="published">Published on</label>
         <input
           type="date"
           name="published"
           id="published"
           value="<%= book?.published?.toLocaleDateString("en-CA") %>"
+          class="form-control"
+          style="width: 200px"
         />
       </div>
       <div class="">
+        <label for="photo" class="form-label">Author id</label>
         <input
           type="text"
           name="photo"
           id="photo"
-          placeholder="photo"
+          placeholder="author id"
           value="<%= book.photo %>"
+          class="form-control"
         />
       </div>
       <div class="">
+        <label for="isbn" class="form-label">ISBN</label>
         <input
           type="text"
           name="isbn"
           id="isbn"
           placeholder="isbn"
           value="<%= book.isbn %>"
+          class="form-control"
         />
       </div>
       <div class="">
-        <button type="submit" name="id" value="<%= book.id %>">
+        <button type="submit" name="id" value="<%= book.id %>" class="btn btn-primary">
           Save Changes
         </button>
       </div>
     </form>
-  </body>
-  <!-- <script>
-    document.getElementById("date_read").value = new Date().toLocaleDateString(
-      "en-CA",
-    );
-  </script> -->
-</html>
+  <!-- </body>
+</html> -->
+<%- include("./partials/footer.ejs") %>

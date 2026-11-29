@@ -1,11 +1,13 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Authors</title>
   </head>
-  <body>
+  <body> -->
+    <%- include("./partials/header.ejs") %>
+
     <h1>Authors</h1>
     <h2>Add Author</h2>
     <form action="/add_author" method="post">
@@ -36,5 +38,7 @@
     <% } else { %> 
       <p>No authors found</p>
     <% } %> 
-  </body>
-</html>
+    <%- include("./partials/footer.ejs") %>
+
+  <!-- </body>
+</html> -->
